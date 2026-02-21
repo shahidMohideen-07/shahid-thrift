@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shahid Thrift Store</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f8f9fa;
+}
+
+header{
+    background:#111;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h1{
+    margin:0;
+    font-size:22px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.banner{
+    background:linear-gradient(135deg,#000,#444);
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+    font-size:28px;
+}
+
+.products{
+    padding:40px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+}
+
+.card{
+    background:white;
+    width:260px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+    text-align:center;
+}
+
+.price{
+    color:green;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+button{
+    background:#000;
+    color:white;
+    padding:10px 15px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#28a745;
+}
+
+/* Modal */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:white;
+    width:90%;
+    max-width:400px;
+    padding:20px;
+    border-radius:15px;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+.confirm{
+    background:#28a745;
+    width:100%;
+}
+
+.cancel{
+    text-align:center;
+    color:red;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>👕 Shahid Thrift Store</h1>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Shop</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<div class="banner">
+    Trendy • Affordable • Premium Thrift Wear
+</div>
+
+<div class="products">
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38">
+        <div class="card-content">
+            <h3>Red Sport Edition</h3>
+            <div class="price">₹399</div>
+            <button onclick="openModal('Red Sport Edition','399')">Buy Now</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f">
+        <div class="card-content">
+            <h3>Vintage Jacket</h3>
+            <div class="price">₹899</div>
+            <button onclick="openModal('Vintage Jacket','899')">Buy Now</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- Order Modal -->
+<div class="modal" id="orderModal">
+    <div class="modal-content">
+        <h2>Order Details</h2>
+        <p id="productInfo"></p>
+
+        <input type="text" id="name" placeholder="Full Name">
+        <input type="tel" id="mobile" placeholder="Mobile Number">
+        <input type="text" id="address" placeholder="Delivery Address">
+
+        <select id="payment">
+            <option>Cash on Delivery (COD)</option>
+            <option>UPI Payment</option>
+        </select>
+
+        <button class="confirm" onclick="confirmOrder()">Confirm Order</button>
+        <div class="cancel" onclick="closeModal()">Cancel</div>
+    </div>
+</div>
+
+<footer>
+    © 2026 Shahid Thrift Store | All Rights Reserved
+</footer>
+
+<script>
+let selectedProduct = "";
+let selectedPrice = "";
+
+function openModal(product, price){
+    selectedProduct = product;
+    selectedPrice = price;
+    document.getElementById("productInfo").innerHTML =
+        "<strong>" + product + " - ₹" + price + "</strong>";
+    document.getElementById("orderModal").style.display="flex";
+}
+
+function closeModal(){
+    document.getElementById("orderModal").style.display="none";
+}
+
+function confirmOrder(){
+    let name = document.getElementById("name").value;
+    let mobile = document.getElementById("mobile").value;
+    let address = document.getElementById("address").value;
+    let payment = document.getElementById("payment").value;
+
+    if(name=="" || mobile=="" || address==""){
+        alert("Please fill all details!");
+        return;
+    }
+
+    let message = "New Order:%0A" +
+    "Product: " + selectedProduct + "%0A" +
+    "Price: ₹" + selectedPrice + "%0A" +
+    "Name: " + name + "%0A" +
+    "Mobile: " + mobile + "%0A" +
+    "Address: " + address + "%0A" +
+    "Payment: " + payment;
+
+    let whatsappNumber = "91XXXXXXXXXX"; // apna number yahan daalo
+
+    window.open("https://wa.me/" + whatsappNumber + "?text=" + message, "_blank");
+
+    closeModal();
+}
+</script>
+
+</body>
+</html>
